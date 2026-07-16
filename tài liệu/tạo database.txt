@@ -1,0 +1,47 @@
+CREATE DATABASE chatapp;
+
+USE chatapp;
+
+CREATE TABLE USER (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    username VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL,
+    dienthoai VARCHAR(20),
+    password VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE message (
+    message_id INT PRIMARY KEY AUTO_INCREMENT,
+    sender_id INT,
+    receiver_id INT,
+    room_id INT,
+    content VARCHAR(255),
+    timestamp DATETIME
+);
+
+CREATE TABLE room (
+    room_id INT PRIMARY KEY AUTO_INCREMENT,
+    room_name VARCHAR(255),
+    created_by INT,
+    created_at DATETIME
+);
+
+CREATE TABLE roommember (
+    roommember_id INT PRIMARY KEY AUTO_INCREMENT,
+    room_id INT,
+    member_id INT
+);
+
+ALTER TABLE message
+ADD FOREIGN KEY (sender_id) REFERENCES user(id),
+ADD FOREIGN KEY (receiver_id) REFERENCES user(id),
+ADD FOREIGN KEY (room_id) REFERENCES room(room_id);
+
+-- Thiết lập khóa ngoại trong bảng "roommember"
+ALTER TABLE roommember
+ADD FOREIGN KEY (room_id) REFERENCES room(room_id),
+ADD FOREIGN KEY (member_id) REFERENCES user(id);
+
+-- Thiết lập khóa ngoại trong bảng "room"
+ALTER TABLE room
+ADD FOREIGN KEY (created_by) REFERENCES user(id);

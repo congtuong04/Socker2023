@@ -1,0 +1,74 @@
+ActionListener ac = new ClientControler(this);
+
+		jPanel_dangNhap.removeAll();
+		jPanel_dangNhap.repaint();
+		jPanel_dangNhap.setLayout(null);
+		setBounds(100, 100, 841, 486);
+		Color mau1 = new Color(204, 204, 204);
+		Color mau2 = new Color(30, 144, 255);
+		setLocationRelativeTo(null);
+		
+		jPanel_dangNhap.setBorder(new EmptyBorder(5, 5, 5, 5));
+		jPanel_dangNhap.setBackground(mau1);
+		//
+		JButton jButton_dangNhap = new JButton("ĐĂNG NHẬP");
+		jButton_dangNhap.setForeground(new Color(64, 0, 128));
+		jButton_dangNhap.setBackground(new Color(0, 255, 255));
+		jButton_dangNhap.setFont(new Font("Tahoma", Font.BOLD, 18));
+		jButton_dangNhap.setBounds(292, 299, 240, 47);
+		jPanel_dangNhap.add(jButton_dangNhap);
+		jButton_dangNhap.addActionListener(ac);
+		
+		JLabel lblNewLabel = new JLabel("Chào mừng đến với CHATBOX");
+		lblNewLabel.setForeground(new Color(0, 0, 255));
+		lblNewLabel.setBackground(new Color(0, 0, 255));
+		lblNewLabel.setFont(new Font("Tahoma", Font.PLAIN, 32));
+		lblNewLabel.setBounds(190, 42, 438, 47);
+		jPanel_dangNhap.add(lblNewLabel);
+
+		JLabel jLabel_matKhau = new JLabel("Password:");
+		jLabel_matKhau.setBounds(292, 202, 172, 28);
+		jLabel_matKhau.setForeground(new Color(128, 0, 255));
+		jLabel_matKhau.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		jPanel_dangNhap.add(jLabel_matKhau);
+		// form tai khoan
+
+		JLabel jLabel_dangNhap = new JLabel("Nhập username:");
+		jLabel_dangNhap.setBounds(292, 110, 172, 28);
+		jLabel_dangNhap.setForeground(new Color(128, 0, 255));
+		jLabel_dangNhap.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		jPanel_dangNhap.add(jLabel_dangNhap);
+		
+		jTextField_nhapTaiKhoan = new JTextField();
+		jTextField_nhapTaiKhoan.setBounds(290, 141, 242, 38);
+		jPanel_dangNhap.add(jTextField_nhapTaiKhoan);
+		jTextField_nhapTaiKhoan.setColumns(10);
+		
+		jTextField_nhapMatKhau = new JTextField();
+		jTextField_nhapMatKhau.setBounds(292, 231, 240, 38);
+		jPanel_dangNhap.add(jTextField_nhapMatKhau);
+		jTextField_nhapMatKhau.setColumns(10);
+
+		// button dang nhap
+		
+		
+		JLabel lblNewLabel_3 = new JLabel("hoặc");
+		lblNewLabel_3.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblNewLabel_3.setBounds(395, 355, 45, 28);
+		jPanel_dangNhap.add(lblNewLabel_3);
+		
+		JLabel lblNewLabel_4 = new JLabel("Tạo tài khoản mới ");
+		lblNewLabel_4.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblNewLabel_4.setBounds(296, 393, 120, 17);
+		jPanel_dangNhap.add(lblNewLabel_4);
+		//
+		
+		
+		JButton jButton_dangKi = new JButton("ĐĂNG KÝ");
+		jButton_dangKi.setBounds(426, 391, 106, 21);
+		jButton_dangKi.setBackground(Color.WHITE);
+		jButton_dangKi.setFont(new Font("Tahoma", Font.BOLD, 16));
+		jPanel_dangNhap.add(jButton_dangKi);
+		jButton_dangKi.addActionListener(ac);
+		
+		this.setVisible(true);

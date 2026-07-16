@@ -1,0 +1,97 @@
+CREATE DATABASE chatap;
+
+USE chatap;
+
+CREATE TABLE TA_USR_USER (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    username VARCHAR(100) NOT NULL  ,
+	email VARCHAR(100) NOT NULL,
+	pass VARCHAR(100) NOT NULL,
+    phone int
+);
+
+CREATE TABLE TA_MSG_MESSAGER (
+    message_id INT PRIMARY KEY AUTO_INCREMENT,
+    sender_id INT,
+    receiver_id INT,
+    room_id INT,
+    content VARCHAR(255),
+    timestamp DATETIME
+);
+
+CREATE TABLE TA_ROM_ROOM (
+    room_id INT PRIMARY KEY AUTO_INCREMENT,
+    room_name VARCHAR(255),
+    created_by INT,
+    created_at DATETIME
+);
+
+CREATE TABLE TA_ROM_ROOMMEMBER (
+    roommember_id INT PRIMARY KEY AUTO_INCREMENT,
+    room_id INT,
+    member_id INT
+);
+
+ALTER TABLE TA_MSG_MESSAGER
+ADD FOREIGN KEY (sender_id) REFERENCES TA_USR_USER(id),
+ADD FOREIGN KEY (receiver_id) REFERENCES TA_USR_USER(id),
+ADD FOREIGN KEY (room_id) REFERENCES TA_ROM_ROOM(room_id);
+
+-- Thiết lập khóa ngoại trong bảng "roommember"
+ALTER TABLE TA_ROM_ROOMMEMBER
+ADD FOREIGN KEY (room_id) REFERENCES TA_ROM_ROOM(room_id),
+ADD FOREIGN KEY (member_id) REFERENCES TA_USR_USER(id);
+
+-- Thiết lập khóa ngoại trong bảng "room"
+ALTER TABLE TA_ROM_ROOM
+ADD FOREIGN KEY (created_by) REFERENCES TA_USR_USER(id);
+
+INSERT INTO TA_USR_USER (username, email, pass, phone) VALUES ("abc", "abd", "aaa", "123");
+ALTER TABLE `chatapp`.`ta_usr_user` 
+CHANGE COLUMN `phone` `phone` INT NOT NULL ,
+DROP PRIMARY KEY,
+ADD PRIMARY KEY (`id`, `username`, `email`, `phone`);
+;
+
+CREATE TABLE `ta_mnr_user` (
+  `I_Id` int(11) NOT NULL AUTO_INCREMENT,
+  `T_UserName` char(50) NOT NULL DEFAULT '',
+  `T_PassWord` char(50) NOT NULL DEFAULT '',
+  PRIMARY KEY (`I_Id`),
+  UNIQUE KEY `userName` (`T_UserName`)
+);
+
+-- Tạo bảng `ta_mnr_tinnhan`
+CREATE TABLE `ta_mnr_tinnhan` (
+  `I_Id` int(11) NOT NULL ,
+  `D_ThoiGian` timestamp(6) NOT NULL DEFAULT current_timestamp(6),
+  `T_TinNhan` char(50) NOT NULL DEFAULT '0',
+  `T_UserName1` char(50) NOT NULL DEFAULT '0',
+  `T_UserName2` char(50) NOT NULL DEFAULT '',
+  PRIMARY KEY (`I_Id`),
+  KEY `FK_ta_mnr_tinnhan_ta_mnr_user` (`T_UserName1`),
+  KEY `FK_ta_mnr_tinnhan_ta_mnr_user_2` (`T_UserName2`),
+  CONSTRAINT `FK_ta_mnr_tinnhan_ta_mnr_user` FOREIGN KEY (`T_UserName1`) REFERENCES `ta_mnr_user` (`T_UserName`) ON DELETE NO ACTION ON UPDATE NO ACTION,
+  CONSTRAINT `FK_ta_mnr_tinnhan_ta_mnr_user_2` FOREIGN KEY (`T_UserName2`) REFERENCES `ta_mnr_user` (`T_UserName`) ON DELETE NO ACTION ON UPDATE NO ACTION
+);
+INSERT INTO `ta_mnr_user` (`I_Id`, `T_UserName`, `T_PassWord`) VALUES
+(1, 'admin', '123'),
+(2, 'dat', '123'),
+(5, 'datt', '1232'),
+(6, 'day', '123'),
+(7, 'vu', '123'),
+(8, 'teoteo', '123'),
+(9, 'teo', '123'),
+(10, 'eo', '123'),
+(11, 'asdsa', '123');
+INSERT INTO `ta_mnr_tinnhan` (`I_Id`, `D_ThoiGian`, `T_TinNhan`, `T_UserName1`, `T_UserName2`) VALUES
+(67, '2023-05-29 09:07:01.440594', 'ssa', 'admin', 'dat'),
+(68, '2023-05-29 09:07:01.822559', 'sd', 'admin', 'dat'),
+(69, '2023-05-29 09:07:02.038532', 'sds', 'admin', 'dat'),
+(70, '2023-05-29 09:07:02.169784', 'd', 'admin', 'dat'),
+(78, '2023-06-03 16:45:49.352019', 's', 'admin', 'dat'),
+(79, '2023-06-03 16:56:04.905630', '0', 'dat', 'admin'),
+(80, '2023-06-03 17:15:03.873380', 's', 'admin', 'dat'),
+(81, '2023-06-03 17:19:25.969331', 'sa', 'admin', 'admin');
+
+
